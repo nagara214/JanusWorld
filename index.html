@@ -3,97 +3,461 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore JanusWorld, a video world model that writes and reads its own memory. Compare scene revisits and long-horizon predictions on MIND and MBench.">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="description" content="JanusWorld uses a single video diffusion transformer to generate a scene and remember it. Watch the village demo and compare generated views along different camera paths.">
   <title>JanusWorld: Your World Generator is Also a World Memorizer</title>
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js"></script>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=method-speed">
+  <script defer src="gallery.js?v=method-speed"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#results">Skip to demo</a>
-  <main>
-    <div class="paper-heading">
-      <h1>Janus<span>World</span></h1>
-      <p class="subtitle">Your World Generator is Also a World Memorizer</p>
-      <p class="authors">
-        Zhengxuan Wei<sup>1,*</sup>, Hanzhuo Huang<sup>2,*</sup>, Xinghui Li<sup>3,&Dagger;</sup>, Xu Guo<sup>3</sup>,
-        Xunzhi Xiang<sup>1</sup>, Shengbin Guo<sup>1</sup>, Shaofeng Zhang<sup>4</sup>, Qi Fan<sup>1,&dagger;</sup>
-      </p>
-      <p class="affiliations">
-        <sup>1</sup>Nanjing University &nbsp;&middot;&nbsp;
-        <sup>2</sup>ShanghaiTech University &nbsp;&middot;&nbsp;
-        <sup>3</sup>Tsinghua University &nbsp;&middot;&nbsp;
-        <sup>4</sup>University of Science and Technology of China
-      </p>
-      <p class="notes">* Equal contribution. &nbsp; &dagger; Corresponding author. &nbsp; &Dagger; Project lead.</p>
-      <p class="release">Paper and code coming soon</p>
+<body>
+  <a class="skip" href="#overview">Skip to the overview</a>
+  <header class="site-head">
+    <div class="bound mast">
+      <a class="brand" href="#top">JanusWorld</a>
+      <nav aria-label="Page navigation"><a href="#film">Demo</a><a href="#method">Method</a><a href="#comparison">Examples</a></nav>
     </div>
-    <section id="overview">
-      <h2>Overview</h2>
-      <p>When a camera returns to a familiar place, can the generator recover the scene it left behind? JanusWorld uses a single video diffusion transformer to generate each new view and write compact memory for the next one. The camera can move on while earlier views remain available for later prediction.</p>
-      <figure class="overview-figure">
-        <img class="teaser" width="1600" height="1136" src="assets/teaser.jpg" alt="Frames and camera paths for a village revisit, a long indoor traversal and two views of a room.">
-        <figcaption>Figure 1. The village looks familiar when the camera returns 61.5 seconds later. The indoor examples trace a longer traversal and show the same room from opposing viewpoints.</figcaption>
+  </header>
+
+  <main id="top">
+    <section class="cover" aria-labelledby="title">
+      <div class="bound hero-bound">
+        <h1 id="title"><span class="wordmark">Janus<span>World</span></span><span class="sr-only">: </span><small>Your World Generator is Also a World Memorizer</small></h1>
+        <div class="credits">
+          <p class="authors"><span>Zhengxuan Wei<sup>1,*</sup></span>, <span>Hanzhuo Huang<sup>2,*</sup></span>, <span>Xinghui Li<sup>3,‡</sup></span>, <span>Xu Guo<sup>3</sup></span>, <span>Xunzhi Xiang<sup>1</sup></span>, <span>Shengbin Guo<sup>1</sup></span>, <span>Shaofeng Zhang<sup>4</sup></span>, <span>Qi Fan<sup>1,†</sup></span></p>
+          <p class="affiliations"><span><sup>1</sup> Nanjing University</span><span><sup>2</sup> ShanghaiTech University</span><span><sup>3</sup> Tsinghua University</span><span><sup>4</sup> University of Science and Technology of China</span></p>
+          <p class="roles">* Equal contribution &nbsp; ‡ Project lead &nbsp; † Corresponding author</p>
+        </div>
+        <div class="actions" role="group" aria-label="Project resources">
+          <span class="resource">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            Code <small>Coming soon</small>
+          </span>
+          <span class="resource">
+            <svg viewBox="0 0 24 24" role="img" aria-label="arXiv"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+            Paper <small>Coming soon</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bound film" id="film" aria-label="Project demo">
+      <video id="demo" aria-label="JanusWorld village traversal and 3D reconstruction" controls playsinline preload="none" poster="assets/images/demo-poster.webp" src="assets/videos/JanusWorld-demo-56s.mp4"></video>
+      <label class="playback-speed" hidden>
+        Speed
+        <select data-playback-speed>
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2" selected>2×</option>
+          <option value="3">3×</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="overview bound" id="overview" aria-labelledby="overview-title">
+      <div class="section-intro">
+        <h2 id="overview-title">How JanusWorld remembers</h2>
+        <p>The same video transformer generates frames and writes memory tokens in the final denoising step. It reads those tokens when generating the next view.</p>
+      </div>
+      <figure class="mechanism">
+        <a class="enlarge" href="assets/images/memory-overview.png" aria-label="Enlarge the memory design figure">
+          <img src="assets/images/memory-overview.png" width="1452" height="460" alt="Left, past frames are stored and retrieved. Center, a separate encoder compresses frames into memory. Right, JanusWorld uses the generator itself to write and read compact memory.">
+        </a>
+        <div class="design-reader" hidden>
+          <div class="design-choices" role="group" aria-label="Choose a memory design">
+            <button data-design="frames" aria-pressed="false">Stored frames</button>
+            <button data-design="encoder" aria-pressed="false">External encoder</button>
+            <button data-design="janusworld" aria-pressed="true">JanusWorld</button>
+          </div>
+          <img src="assets/images/design-janusworld.webp" width="491" height="422" alt="The generator writes compact memory and reads it to generate later frames.">
+          <a class="all-designs" href="assets/images/memory-overview.png">View the original figure ↗</a>
+        </div>
       </figure>
     </section>
 
-    <section id="abstract">
-      <h2>Abstract</h2>
-      <div class="abstract-copy">
-        <p>
-          Video world models must preserve scene content throughout camera exploration and revisits.
-          Existing methods retain selected historical frames or compress history with a separate encoder.
-          Frame selection relies on predefined rules that may omit information needed for subsequent generation,
-          while separate encoders require aligning their outputs with the generator's feature space.
-          In contrast to these approaches, our core idea is to make the world generator its own memorizer.
-          Memory writing and reading share a pretrained video diffusion transformer, so memory is formed within
-          the feature space of the model that later uses it for generation.
-          Its generative priors from large-scale video pretraining help compress history into representations
-          suited to generation, while sharing reuses the generator's full capacity without additional memory
-          encoder parameters.
-        </p>
-        <p>
-          We introduce JanusWorld with a two-pass training strategy that encodes historical chunks independently
-          in parallel, then uses their accumulated memory for joint prediction and reconstruction to learn both
-          the retention and use of historical information.
-          At inference, the final denoising call integrates memory compression into generation by producing both
-          video and compact memory without a separate encoding pass.
-        </p>
-        <p>
-          On MBench, JanusWorld outperforms the strongest baseline by 7.56 points.
-          On MIND, it reduces LPIPS by 16.7% over the strongest LPIPS baseline.
-        </p>
-      </div>
-    </section>
-
-    <section id="results">
+    <section class="bound method" id="method" aria-labelledby="method-title">
       <div class="section-intro">
-        <h2>Generation results</h2>
-        <p>Watch JanusWorld explore a scene and return to earlier views in the full project demo.</p>
+        <h2 id="method-title">Method</h2>
+        <p>The video diffusion transformer reads earlier memory blocks at every denoising step. In the final call, learnable tokens gather information from the current chunk. Their outputs form a memory block for generating subsequent chunks.</p>
       </div>
-      <video class="demo" controls playsinline preload="metadata"
-             width="1920" height="1080" poster="assets/janusworld-demo.jpg"
-             src="assets/janusworld-demo-silent.mp4" aria-label="JanusWorld project demo">
-        <a href="assets/janusworld-demo-silent.mp4">Open the JanusWorld demo</a>
-      </video>
+      <figure>
+        <div class="mechanism">
+          <img src="assets/images/method-pipeline.webp" width="1720" height="711" loading="lazy" alt="Camera controls, a noisy video chunk, and historical memory enter the shared video DiT. Its final call writes a new block to the memory bank while generating the current chunk. A VAE decoder converts the output into frames.">
+        </div>
+        <figcaption><a href="assets/images/method-pipeline.webp">Enlarge diagram <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
     </section>
 
-    <section id="videos">
-      <div class="section-intro" id="mbench">
-        <h2>Exploration and revisit <span>MBench</span></h2>
-        <p>Follow a landmark as it leaves the frame and check where it reappears when the camera turns back.</p>
-      </div>
-      <noscript>Enable JavaScript to play the video comparisons.</noscript>
-      <div id="mbench-rows"></div>
-    </section>
-
-    <section id="mind">
+    <section class="bound gallery" id="comparison" aria-labelledby="comparison-title">
       <div class="section-intro">
-        <h2>Long-horizon prediction <span>MIND</span></h2>
-        <p>Compare each first-person prediction with the recorded trajectory. Doorways, furniture and buildings reveal how the scene’s layout holds up over time.</p>
+        <h2 id="comparison-title">Generation results</h2>
+        <p>Select a scene, then play the model outputs together to compare the same camera path.</p>
       </div>
-      <div id="mind-rows"></div>
+      <section class="scene-group" aria-labelledby="return-title">
+        <div class="scene-group-heading">
+          <h3 id="return-title">Out and back <span class="route">A → B → A</span></h3>
+          <div class="scene-scroll" hidden>
+            <button type="button" data-scroll="-1" aria-label="Scroll scenes left" aria-controls="return-scenes">‹</button>
+            <button type="button" data-scroll="1" aria-label="Scroll scenes right" aria-controls="return-scenes">›</button>
+          </div>
+        </div>
+        <div class="scene-strip" id="return-scenes">
+          <a class="scene" href="assets/videos/MBench/sample_006_e16ee49b/ours.mp4" data-compare="canal-side-house" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_006_e16ee49b/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Canal-side house</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_010_0371f78e/ours.mp4" data-compare="wooded-shoreline" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_010_0371f78e/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Wooded shoreline</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_033_325d87a2/ours.mp4" data-compare="mountain-street" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_033_325d87a2/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Mountain street</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_053_870be085/ours.mp4" data-compare="village-crossing" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_053_870be085/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Village crossing</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_153_eae374ab/ours.mp4" data-compare="timber-chalet" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_153_eae374ab/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Timber chalet</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_227_b06971d6/ours.mp4" data-compare="garden-cottage" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_227_b06971d6/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Garden cottage</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_302_51c82a18/ours.mp4" data-compare="footpath-by-the-railings" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_302_51c82a18/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Footpath by the railings</span>
+          </a>
+          <a class="scene" href="assets/videos/MBench/sample_310_f016fe58/ours.mp4" data-compare="tower-from-above" aria-controls="return-videos">
+            <img src="assets/videos/MBench/sample_310_f016fe58/ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Tower from above</span>
+          </a>
+        </div>
+        <div class="comparison-panel" id="return-videos" hidden>
+          <div class="comparison-toolbar">
+            <h4 class="selected-scene" aria-live="polite"></h4>
+            <div class="player-actions">
+              <button type="button" data-play-views><i class="play-icon" aria-hidden="true"></i>Play together</button>
+              <button type="button" data-pause-views>Pause all</button>
+              <label class="playback-speed" hidden>
+                Speed
+                <select data-playback-speed>
+                  <option value="0.5">0.5×</option>
+                  <option value="1">1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2" selected>2×</option>
+                  <option value="3">3×</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="models"></div>
+        </div>
+      </section>
+      <section class="scene-group" aria-labelledby="complex-title">
+        <div class="scene-group-heading">
+          <h3 id="complex-title">More complex trajectories</h3>
+          <div class="scene-scroll" hidden>
+            <button type="button" data-scroll="-1" aria-label="Scroll scenes left" aria-controls="complex-scenes">‹</button>
+            <button type="button" data-scroll="1" aria-label="Scroll scenes right" aria-controls="complex-scenes">›</button>
+          </div>
+        </div>
+        <div class="scene-strip" id="complex-scenes">
+          <a class="scene" href="assets/videos/MIND/data-29_clips_04-18/Ours.mp4" data-compare="wood-paneled-dining-room" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-29_clips_04-18/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Wood-paneled dining room</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-46_clips_01-17/Ours.mp4" data-compare="lamplit-study" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-46_clips_01-17/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Lamplit study</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-54_clips_22-31/Ours.mp4" data-compare="metal-corridor" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-54_clips_22-31/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Metal corridor</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-26_clips_01-16/Ours.mp4" data-compare="rocky-plateau" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-26_clips_01-16/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Rocky plateau</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-33_clips_01-07/Ours.mp4" data-compare="tiled-bathroom" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-33_clips_01-07/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Tiled bathroom</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-35_clips_02-15/Ours.mp4" data-compare="blue-lit-passage" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-35_clips_02-15/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Blue-lit passage</span>
+          </a>
+          <a class="scene" href="assets/videos/MIND/data-36_clips_01-04/Ours.mp4" data-compare="industrial-storeroom" aria-controls="complex-videos">
+            <img src="assets/videos/MIND/data-36_clips_01-04/Ours.webp" width="480" height="276" loading="lazy" alt="">
+            <span class="scene-label">Industrial storeroom</span>
+          </a>
+        </div>
+        <div class="comparison-panel" id="complex-videos" hidden>
+          <div class="comparison-toolbar">
+            <h4 class="selected-scene" aria-live="polite"></h4>
+            <div class="player-actions">
+              <button type="button" data-play-views><i class="play-icon" aria-hidden="true"></i>Play together</button>
+              <button type="button" data-pause-views>Pause all</button>
+              <label class="playback-speed" hidden>
+                Speed
+                <select data-playback-speed>
+                  <option value="0.5">0.5×</option>
+                  <option value="1">1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2" selected>2×</option>
+                  <option value="3">3×</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="models"></div>
+        </div>
+      </section>
     </section>
+
+    <template id="canal-side-house">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Canal-side house — JanusWorld" poster="assets/videos/MBench/sample_006_e16ee49b/ours.webp" src="assets/videos/MBench/sample_006_e16ee49b/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Canal-side house — HY-WorldPlay" poster="assets/videos/MBench/sample_006_e16ee49b/HY-WorldPlay.webp" src="assets/videos/MBench/sample_006_e16ee49b/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Canal-side house — LingBot-World v2" poster="assets/videos/MBench/sample_006_e16ee49b/LingBot-World-v2.webp" src="assets/videos/MBench/sample_006_e16ee49b/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="wooded-shoreline">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Wooded shoreline — JanusWorld" poster="assets/videos/MBench/sample_010_0371f78e/ours.webp" src="assets/videos/MBench/sample_010_0371f78e/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Wooded shoreline — HY-WorldPlay" poster="assets/videos/MBench/sample_010_0371f78e/HY-WorldPlay.webp" src="assets/videos/MBench/sample_010_0371f78e/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Wooded shoreline — LingBot-World v2" poster="assets/videos/MBench/sample_010_0371f78e/LingBot-World-v2.webp" src="assets/videos/MBench/sample_010_0371f78e/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="mountain-street">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Mountain street — JanusWorld" poster="assets/videos/MBench/sample_033_325d87a2/ours.webp" src="assets/videos/MBench/sample_033_325d87a2/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Mountain street — HY-WorldPlay" poster="assets/videos/MBench/sample_033_325d87a2/HY-WorldPlay.webp" src="assets/videos/MBench/sample_033_325d87a2/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Mountain street — LingBot-World v2" poster="assets/videos/MBench/sample_033_325d87a2/LingBot-World-v2.webp" src="assets/videos/MBench/sample_033_325d87a2/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="village-crossing">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Village crossing — JanusWorld" poster="assets/videos/MBench/sample_053_870be085/ours.webp" src="assets/videos/MBench/sample_053_870be085/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Village crossing — HY-WorldPlay" poster="assets/videos/MBench/sample_053_870be085/HY-WorldPlay.webp" src="assets/videos/MBench/sample_053_870be085/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Village crossing — LingBot-World v2" poster="assets/videos/MBench/sample_053_870be085/LingBot-World-v2.webp" src="assets/videos/MBench/sample_053_870be085/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="timber-chalet">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Timber chalet — JanusWorld" poster="assets/videos/MBench/sample_153_eae374ab/ours.webp" src="assets/videos/MBench/sample_153_eae374ab/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Timber chalet — HY-WorldPlay" poster="assets/videos/MBench/sample_153_eae374ab/HY-WorldPlay.webp" src="assets/videos/MBench/sample_153_eae374ab/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Timber chalet — LingBot-World v2" poster="assets/videos/MBench/sample_153_eae374ab/LingBot-World-v2.webp" src="assets/videos/MBench/sample_153_eae374ab/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="garden-cottage">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Garden cottage — JanusWorld" poster="assets/videos/MBench/sample_227_b06971d6/ours.webp" src="assets/videos/MBench/sample_227_b06971d6/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Garden cottage — HY-WorldPlay" poster="assets/videos/MBench/sample_227_b06971d6/HY-WorldPlay.webp" src="assets/videos/MBench/sample_227_b06971d6/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Garden cottage — LingBot-World v2" poster="assets/videos/MBench/sample_227_b06971d6/LingBot-World-v2.webp" src="assets/videos/MBench/sample_227_b06971d6/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="footpath-by-the-railings">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Footpath by the railings — JanusWorld" poster="assets/videos/MBench/sample_302_51c82a18/ours.webp" src="assets/videos/MBench/sample_302_51c82a18/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Footpath by the railings — HY-WorldPlay" poster="assets/videos/MBench/sample_302_51c82a18/HY-WorldPlay.webp" src="assets/videos/MBench/sample_302_51c82a18/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Footpath by the railings — LingBot-World v2" poster="assets/videos/MBench/sample_302_51c82a18/LingBot-World-v2.webp" src="assets/videos/MBench/sample_302_51c82a18/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="tower-from-above">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Tower from above — JanusWorld" poster="assets/videos/MBench/sample_310_f016fe58/ours.webp" src="assets/videos/MBench/sample_310_f016fe58/ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Tower from above — HY-WorldPlay" poster="assets/videos/MBench/sample_310_f016fe58/HY-WorldPlay.webp" src="assets/videos/MBench/sample_310_f016fe58/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Tower from above — LingBot-World v2" poster="assets/videos/MBench/sample_310_f016fe58/LingBot-World-v2.webp" src="assets/videos/MBench/sample_310_f016fe58/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="rocky-plateau">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Rocky plateau — JanusWorld" poster="assets/videos/MIND/data-26_clips_01-16/Ours.webp" src="assets/videos/MIND/data-26_clips_01-16/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Rocky plateau — Ground truth" poster="assets/videos/MIND/data-26_clips_01-16/GT.webp" src="assets/videos/MIND/data-26_clips_01-16/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Rocky plateau — HY-WorldPlay" poster="assets/videos/MIND/data-26_clips_01-16/HY-WorldPlay.webp" src="assets/videos/MIND/data-26_clips_01-16/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Rocky plateau — LingBot-World v2" poster="assets/videos/MIND/data-26_clips_01-16/LingBot-World-v2.webp" src="assets/videos/MIND/data-26_clips_01-16/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="wood-paneled-dining-room">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Wood-paneled dining room — JanusWorld" poster="assets/videos/MIND/data-29_clips_04-18/Ours.webp" src="assets/videos/MIND/data-29_clips_04-18/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Wood-paneled dining room — Ground truth" poster="assets/videos/MIND/data-29_clips_04-18/GT.webp" src="assets/videos/MIND/data-29_clips_04-18/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Wood-paneled dining room — HY-WorldPlay" poster="assets/videos/MIND/data-29_clips_04-18/HY-WorldPlay.webp" src="assets/videos/MIND/data-29_clips_04-18/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Wood-paneled dining room — LingBot-World v2" poster="assets/videos/MIND/data-29_clips_04-18/LingBot-World-v2.webp" src="assets/videos/MIND/data-29_clips_04-18/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="tiled-bathroom">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Tiled bathroom — JanusWorld" poster="assets/videos/MIND/data-33_clips_01-07/Ours.webp" src="assets/videos/MIND/data-33_clips_01-07/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Tiled bathroom — Ground truth" poster="assets/videos/MIND/data-33_clips_01-07/GT.webp" src="assets/videos/MIND/data-33_clips_01-07/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Tiled bathroom — HY-WorldPlay" poster="assets/videos/MIND/data-33_clips_01-07/HY-WorldPlay.webp" src="assets/videos/MIND/data-33_clips_01-07/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Tiled bathroom — LingBot-World v2" poster="assets/videos/MIND/data-33_clips_01-07/LingBot-World-v2.webp" src="assets/videos/MIND/data-33_clips_01-07/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="blue-lit-passage">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Blue-lit passage — JanusWorld" poster="assets/videos/MIND/data-35_clips_02-15/Ours.webp" src="assets/videos/MIND/data-35_clips_02-15/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Blue-lit passage — Ground truth" poster="assets/videos/MIND/data-35_clips_02-15/GT.webp" src="assets/videos/MIND/data-35_clips_02-15/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Blue-lit passage — HY-WorldPlay" poster="assets/videos/MIND/data-35_clips_02-15/HY-WorldPlay.webp" src="assets/videos/MIND/data-35_clips_02-15/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Blue-lit passage — LingBot-World v2" poster="assets/videos/MIND/data-35_clips_02-15/LingBot-World-v2.webp" src="assets/videos/MIND/data-35_clips_02-15/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="industrial-storeroom">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Industrial storeroom — JanusWorld" poster="assets/videos/MIND/data-36_clips_01-04/Ours.webp" src="assets/videos/MIND/data-36_clips_01-04/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Industrial storeroom — Ground truth" poster="assets/videos/MIND/data-36_clips_01-04/GT.webp" src="assets/videos/MIND/data-36_clips_01-04/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Industrial storeroom — HY-WorldPlay" poster="assets/videos/MIND/data-36_clips_01-04/HY-WorldPlay.webp" src="assets/videos/MIND/data-36_clips_01-04/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Industrial storeroom — LingBot-World v2" poster="assets/videos/MIND/data-36_clips_01-04/LingBot-World-v2.webp" src="assets/videos/MIND/data-36_clips_01-04/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="lamplit-study">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Lamplit study — JanusWorld" poster="assets/videos/MIND/data-46_clips_01-17/Ours.webp" src="assets/videos/MIND/data-46_clips_01-17/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Lamplit study — Ground truth" poster="assets/videos/MIND/data-46_clips_01-17/GT.webp" src="assets/videos/MIND/data-46_clips_01-17/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Lamplit study — HY-WorldPlay" poster="assets/videos/MIND/data-46_clips_01-17/HY-WorldPlay.webp" src="assets/videos/MIND/data-46_clips_01-17/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Lamplit study — LingBot-World v2" poster="assets/videos/MIND/data-46_clips_01-17/LingBot-World-v2.webp" src="assets/videos/MIND/data-46_clips_01-17/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
+    <template id="metal-corridor">
+      <figure>
+        <figcaption>JanusWorld</figcaption>
+        <video controls playsinline preload="none" aria-label="Metal corridor — JanusWorld" poster="assets/videos/MIND/data-54_clips_22-31/Ours.webp" src="assets/videos/MIND/data-54_clips_22-31/Ours.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>Ground truth</figcaption>
+        <video controls playsinline preload="none" aria-label="Metal corridor — Ground truth" poster="assets/videos/MIND/data-54_clips_22-31/GT.webp" src="assets/videos/MIND/data-54_clips_22-31/GT.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>HY-WorldPlay</figcaption>
+        <video controls playsinline preload="none" aria-label="Metal corridor — HY-WorldPlay" poster="assets/videos/MIND/data-54_clips_22-31/HY-WorldPlay.webp" src="assets/videos/MIND/data-54_clips_22-31/HY-WorldPlay.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption>LingBot-World v2</figcaption>
+        <video controls playsinline preload="none" aria-label="Metal corridor — LingBot-World v2" poster="assets/videos/MIND/data-54_clips_22-31/LingBot-World-v2.webp" src="assets/videos/MIND/data-54_clips_22-31/LingBot-World-v2.mp4"></video>
+      </figure>
+    </template>
   </main>
-  <footer><div class="footer-inner"><span class="brand">JanusWorld</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="bound"><a class="brand" href="#top">JanusWorld</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
