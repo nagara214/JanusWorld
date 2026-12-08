@@ -3,123 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore JanusWorld, a video world model that writes and reads its own memory. Compare scene revisits and long-horizon predictions on MIND and MBench.">
   <title>JanusWorld: Your World Generator is Also a World Memorizer</title>
-  <style>
-    :root {
-      --ink: #172033;
-      --muted: #5d6778;
-      --line: #dfe4ec;
-      --soft: #f5f7fb;
-      --accent: #2f6fbe;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    main {
-      width: min(980px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 56px 0 72px;
-    }
-    header { text-align: center; }
-    h1 {
-      margin: 0 auto 22px;
-      max-width: 900px;
-      font-size: clamp(2rem, 4.2vw, 3.15rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-    }
-    .authors {
-      margin: 0 auto 10px;
-      max-width: 900px;
-      font-size: 1.06rem;
-      line-height: 1.8;
-    }
-    .affiliations {
-      margin: 0 auto 8px;
-      max-width: 900px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-    .notes {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .teaser {
-      display: block;
-      width: 100%;
-      margin: 34px auto 18px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 24px 0 38px;
-    }
-    .button {
-      display: inline-block;
-      padding: 9px 16px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--ink);
-      background: #fff;
-      font-size: 0.9rem;
-      text-decoration: none;
-    }
-    .button.primary {
-      color: #fff;
-      border-color: var(--accent);
-      background: var(--accent);
-    }
-    .button.disabled {
-      color: var(--muted);
-      background: var(--soft);
-      cursor: default;
-    }
-    section {
-      padding-top: 26px;
-      border-top: 1px solid var(--line);
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.35rem;
-      letter-spacing: -0.01em;
-    }
-    p { margin: 0 0 14px; }
-    .abstract {
-      text-align: justify;
-      hyphens: auto;
-    }
-    .placeholder {
-      margin-top: 28px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: var(--muted);
-      background: var(--soft);
-      font-size: 0.9rem;
-    }
-    footer {
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#results">Skip to demo</a>
   <main>
-    <header>
-      <h1>JanusWorld: Your World Generator is Also a World Memorizer</h1>
+    <div class="paper-heading">
+      <h1>Janus<span>World</span></h1>
+      <p class="subtitle">Your World Generator is Also a World Memorizer</p>
       <p class="authors">
         Zhengxuan Wei<sup>1,*</sup>, Hanzhuo Huang<sup>2,*</sup>, Xinghui Li<sup>3,&Dagger;</sup>, Xu Guo<sup>3</sup>,
         Xunzhi Xiang<sup>1</sup>, Shengbin Guo<sup>1</sup>, Shaofeng Zhang<sup>4</sup>, Qi Fan<sup>1,&dagger;</sup>
@@ -131,45 +25,75 @@
         <sup>4</sup>University of Science and Technology of China
       </p>
       <p class="notes">* Equal contribution. &nbsp; &dagger; Corresponding author. &nbsp; &Dagger; Project lead.</p>
-    </header>
-
-    <img class="teaser" src="assets/teaser.jpg" alt="JanusWorld teaser: scene revisits and long-range traversal">
-
-    <nav class="buttons" aria-label="Project links">
-      <a class="button disabled" href="#" aria-disabled="true">Paper (coming soon)</a>
-      <a class="button disabled" href="#" aria-disabled="true">Code (coming soon)</a>
-      <a class="button" href="#abstract">Abstract</a>
-    </nav>
+      <p class="release">Paper and code coming soon</p>
+    </div>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>When a camera returns to a familiar place, can the generator recover the scene it left behind? JanusWorld uses a single video diffusion transformer to generate each new view and write compact memory for the next one. The camera can move on while earlier views remain available for later prediction.</p>
+      <figure class="overview-figure">
+        <img class="teaser" width="1600" height="1136" src="assets/teaser.jpg" alt="Frames and camera paths for a village revisit, a long indoor traversal and two views of a room.">
+        <figcaption>Figure 1. The village looks familiar when the camera returns 61.5 seconds later. The indoor examples trace a longer traversal and show the same room from opposing viewpoints.</figcaption>
+      </figure>
+    </section>
 
     <section id="abstract">
       <h2>Abstract</h2>
-      <p class="abstract">
-        Video world models must preserve scene content throughout camera exploration and revisits.
-        Existing methods retain selected historical frames or compress history with a separate encoder.
-        Frame selection relies on predefined rules that may omit information needed for subsequent generation,
-        while separate encoders require aligning their outputs with the generator's feature space.
-        In contrast to these approaches, our core idea is to make the world generator its own memorizer.
-        Memory writing and reading share a pretrained video diffusion transformer, so memory is formed within
-        the feature space of the model that later uses it for generation.
-        Its generative priors from large-scale video pretraining help compress history into representations
-        suited to generation, while sharing reuses the generator's full capacity without additional memory
-        encoder parameters.
-        We introduce JanusWorld with a two-pass training strategy that encodes historical chunks independently
-        in parallel, then uses their accumulated memory for joint prediction and reconstruction to learn both
-        the retention and use of historical information.
-        At inference, the final denoising call integrates memory compression into generation by producing both
-        video and compact memory without a separate encoding pass.
-        On MBench, JanusWorld outperforms the strongest baseline by 7.56 points.
-        On MIND, it reduces LPIPS by 16.7% over the strongest LPIPS baseline.
-      </p>
-      <p class="placeholder">
-        This is a placeholder project page. Paper, code, and model links will be added here.
-      </p>
+      <div class="abstract-copy">
+        <p>
+          Video world models must preserve scene content throughout camera exploration and revisits.
+          Existing methods retain selected historical frames or compress history with a separate encoder.
+          Frame selection relies on predefined rules that may omit information needed for subsequent generation,
+          while separate encoders require aligning their outputs with the generator's feature space.
+          In contrast to these approaches, our core idea is to make the world generator its own memorizer.
+          Memory writing and reading share a pretrained video diffusion transformer, so memory is formed within
+          the feature space of the model that later uses it for generation.
+          Its generative priors from large-scale video pretraining help compress history into representations
+          suited to generation, while sharing reuses the generator's full capacity without additional memory
+          encoder parameters.
+        </p>
+        <p>
+          We introduce JanusWorld with a two-pass training strategy that encodes historical chunks independently
+          in parallel, then uses their accumulated memory for joint prediction and reconstruction to learn both
+          the retention and use of historical information.
+          At inference, the final denoising call integrates memory compression into generation by producing both
+          video and compact memory without a separate encoding pass.
+        </p>
+        <p>
+          On MBench, JanusWorld outperforms the strongest baseline by 7.56 points.
+          On MIND, it reduces LPIPS by 16.7% over the strongest LPIPS baseline.
+        </p>
+      </div>
     </section>
 
-    <footer>
-      JanusWorld project page
-    </footer>
+    <section id="results">
+      <div class="section-intro">
+        <h2>Generation results</h2>
+        <p>Watch JanusWorld explore a scene and return to earlier views in the full project demo.</p>
+      </div>
+      <video class="demo" controls playsinline preload="metadata"
+             width="1920" height="1080" poster="assets/janusworld-demo.jpg"
+             src="assets/janusworld-demo-silent.mp4" aria-label="JanusWorld project demo">
+        <a href="assets/janusworld-demo-silent.mp4">Open the JanusWorld demo</a>
+      </video>
+    </section>
+
+    <section id="videos">
+      <div class="section-intro" id="mbench">
+        <h2>Exploration and revisit <span>MBench</span></h2>
+        <p>Follow a landmark as it leaves the frame and check where it reappears when the camera turns back.</p>
+      </div>
+      <noscript>Enable JavaScript to play the video comparisons.</noscript>
+      <div id="mbench-rows"></div>
+    </section>
+
+    <section id="mind">
+      <div class="section-intro">
+        <h2>Long-horizon prediction <span>MIND</span></h2>
+        <p>Compare each first-person prediction with the recorded trajectory. Doorways, furniture and buildings reveal how the scene’s layout holds up over time.</p>
+      </div>
+      <div id="mind-rows"></div>
+    </section>
   </main>
+  <footer><div class="footer-inner"><span class="brand">JanusWorld</span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>

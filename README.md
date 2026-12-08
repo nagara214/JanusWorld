@@ -1,6 +1,6 @@
 # JanusWorld Project Page
 
-Placeholder project page for **JanusWorld: Your World Generator is Also a World Memorizer**.
+Research project page for **JanusWorld: Your World Generator is Also a World Memorizer**.
 
 ## GitHub Pages
 
@@ -15,7 +15,7 @@ https://nagara214.github.io/JanusWorld/
 ## Local preview
 
 ```sh
-python3 -m http.server 8000
+npx --yes http-server@14.1.1 . -a 127.0.0.1 -p 8000 -c-1
 ```
 
 Then open <http://localhost:8000/>.
