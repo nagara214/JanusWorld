@@ -37,6 +37,28 @@ function setupPlaybackSpeed(container) {
 
 setupPlaybackSpeed(demo.closest('.film'))();
 
+const copyBibtex = document.querySelector('[data-copy-bib]');
+copyBibtex.addEventListener('click', async () => {
+  const citation = document.querySelector('#citation-bibtex').textContent;
+  const status = document.querySelector('[data-copy-status]');
+  try {
+    await navigator.clipboard.writeText(citation);
+    status.textContent = 'Copied';
+  } catch {
+    const text = document.createElement('textarea');
+    text.value = citation;
+    text.setAttribute('readonly', '');
+    text.style.position = 'fixed';
+    text.style.opacity = '0';
+    document.body.append(text);
+    text.select();
+    document.execCommand('copy');
+    text.remove();
+    status.textContent = 'Copied';
+  }
+  window.setTimeout(() => { status.textContent = ''; }, 1800);
+});
+
 function ordinaryClick(event) {
   return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }

@@ -183,6 +183,15 @@ video { object-fit: contain; }
 .models figcaption { color: var(--muted); margin-bottom: 6px; font-size: 14px; }
 .models figure:first-child figcaption { color: var(--cyan); }
 .models video { aspect-ratio: 832 / 480; border-radius: 6px; }
+.citation { padding-block: 28px clamp(54px, 7vw, 86px); }
+.citation-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.citation-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.citation-heading > a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+.citation-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.citation-actions button, .citation-actions > a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 11px; border: 1px solid #52626a; border-radius: 6px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 13px; text-decoration: none; }
+.citation-actions button:hover, .citation-actions > a:hover { border-color: var(--cyan); }
+.citation-actions [role="status"] { color: var(--cyan); font-size: 13px; }
+.citation-card pre { max-width: 100%; overflow-x: auto; padding: 20px; color: #e0e8ec; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (min-width: 821px) {
   .models:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
