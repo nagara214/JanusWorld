@@ -62,6 +62,8 @@ h1 small { display: block; margin: 20px auto 0; max-width: 1000px; font-size: cl
 .credits { margin-top: 25px; }
 .authors { font-size: clamp(15px,1.3vw,19px); font-weight: 550; color: #f4ffff; }
 .authors span, .affiliations span { display: inline-block; }
+.authors a { text-decoration-color: #ffffff55; text-underline-offset: 3px; }
+.authors a:hover { color: var(--cyan); text-decoration-color: currentColor; }
 sup { font-size: .64em; }
 .affiliations { display: flex; justify-content: center; flex-wrap: wrap; gap: 1px 16px; margin: 8px 0 3px; }
 .affiliations, .roles { font-size: 13px; color: #d7e2e6; }
