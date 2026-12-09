@@ -183,23 +183,6 @@ video { object-fit: contain; }
 .models figcaption { color: var(--muted); margin-bottom: 6px; font-size: 14px; }
 .models figure:first-child figcaption { color: var(--cyan); }
 .models video { aspect-ratio: 832 / 480; border-radius: 6px; }
-.video-preview { position: relative; }
-.preview-play {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  border: 1px solid #fff8;
-  border-radius: 50%;
-  background: #0a1219dc;
-  color: white;
-}
-.preview-play .play-icon { margin-left: 3px; border-block-width: 7px; border-left-width: 11px; }
-.preview-play:hover { background: #e1ffff; color: #0a1219; }
 @media (min-width: 821px) {
   .models:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

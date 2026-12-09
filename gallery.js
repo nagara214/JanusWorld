@@ -41,25 +41,6 @@ function ordinaryClick(event) {
   return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
 
-function addPlayButton(video) {
-  const preview = document.createElement('div');
-  preview.className = 'video-preview';
-  const play = document.createElement('button');
-  play.type = 'button';
-  play.className = 'preview-play';
-  play.setAttribute('aria-label', 'Play ' + video.getAttribute('aria-label'));
-  play.innerHTML = '<i class="play-icon" aria-hidden="true"></i>';
-  video.replaceWith(preview);
-  preview.append(video, play);
-
-  play.addEventListener('click', () => {
-    video.play().then(() => video.focus({preventScroll: true})).catch(() => {});
-  });
-  video.addEventListener('play', () => { play.hidden = true; });
-  video.addEventListener('pause', () => { play.hidden = false; });
-  video.addEventListener('ended', () => { play.hidden = false; });
-}
-
 for (const group of document.querySelectorAll('.scene-group')) {
   const strip = group.querySelector('.scene-strip');
   const scenes = [...strip.querySelectorAll('[data-compare]')];
@@ -84,7 +65,6 @@ for (const group of document.querySelectorAll('.scene-group')) {
     }
     const template = document.getElementById(scene.dataset.compare);
     const content = template.content.cloneNode(true);
-    for (const video of content.querySelectorAll('video')) addPlayButton(video);
     models.replaceChildren(content);
     applySpeed();
   }
